@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortune Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fortune-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .fortune-box {
+            background-color: #ffffff;
+            color: #333333;
+            border: 3px solid #000000;
+            padding: 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-family: 'Georgia', serif;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .style-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .style-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .font-color-btn {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .bg-color-btn {
+            background-color: #4ecdc4;
+            color: white;
+        }
+
+        .border-color-btn {
+            background-color: #ffe66d;
+            color: #333;
+        }
+
+        .font-style-btn {
+            background-color: #a8dadc;
+            color: #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            color: white;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <div class="fortune-container">
+            <div class="fortune-box" id="fortuneBox">
+                Loading your fortune...
+            </div>
+            <div class="button-container">
+                <button class="style-btn font-color-btn" onclick="changeFontColor()">Change Font Color</button>
+                <button class="style-btn bg-color-btn" onclick="changeBackgroundColor()">Change Background</button>
+                <button class="style-btn border-color-btn" onclick="changeBorderColor()">Change Border</button>
+                <button class="style-btn font-style-btn" onclick="changeFontStyle()">Change Font Style</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Fortune Generator | CSE 391 Assignment</p>
+    </footer>
+
+    <script>
+        
+        const fortunes = [
+            "True wisdom comes not from knowledge, but from understanding.",
+            "The journey of a thousand miles begins with a single step.",
+            "Your future is created by what you do today, not tomorrow.",
+            "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+            "The only way to do great work is to love what you do.",
+            "Believe you can and you're halfway there.",
+            "Opportunities don't happen. You create them.",
+            "The best time to plant a tree was 20 years ago. The second best time is now.",
+            "Your limitation—it's only your imagination.",
+            "Great things never come from comfort zones.",
+            "Dream it. Wish it. Do it.",
+            "Don't stop when you're tired. Stop when you're done."
+        ];
+
+        
+        const fontColors = ['#333333', '#ff6b6b', '#4ecdc4', '#9b59b6', '#e74c3c', '#2ecc71'];
+        const bgColors = ['#ffffff', '#fff3cd', '#d1ecf1', '#f8d7da', '#d4edda', '#e2e3e5'];
+        const borderColors = ['#000000', '#ff6b6b', '#4ecdc4', '#9b59b6', '#e74c3c', '#2ecc71'];
+        const fontFamilies = ['Georgia, serif', 'Arial, sans-serif', 'Courier New, monospace', 'Verdana, sans-serif', 'Times New Roman, serif'];
+        const fontSizes = ['16px', '18px', '20px', '22px'];
+
+        
+        const fortuneBox = document.getElementById('fortuneBox');
+
+        
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        
+        function displayRandomFortune() {
+            const randomFortune = getRandomItem(fortunes);
+            fortuneBox.textContent = randomFortune;
+        }
+
+        
+        function changeFontColor() {
+            fortuneBox.style.color = getRandomItem(fontColors);
+        }
+
+        
+        function changeBackgroundColor() {
+            fortuneBox.style.backgroundColor = getRandomItem(bgColors);
+        }
+
+        
+        function changeBorderColor() {
+            fortuneBox.style.borderColor = getRandomItem(borderColors);
+        }
+
+        
+        function changeFontStyle() {
+            fortuneBox.style.fontSize = getRandomItem(fontSizes);
+            fortuneBox.style.fontFamily = getRandomItem(fontFamilies);
+        }
+
+        
+        window.onload = displayRandomFortune;
+    </script>
+</body>
+</html>
